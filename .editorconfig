@@ -14,7 +14,7 @@ trim_trailing_whitespace = true
 indent_size = 2
 
 [*.md]
-indent_size = 2
+indent_size = unset
 trim_trailing_whitespace = false
 
 [*.php]

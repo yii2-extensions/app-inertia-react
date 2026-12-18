@@ -1,70 +1,48 @@
 {
-    "name": "yii2-extensions/app-inertia-react",
+    "name": "yii2-framework/app-react",
     "type": "project",
-    "description": "Yii2 application template with Inertia.js and React 19",
+    "description": "Yii2 web application created by yii-installer with the inertia-react, nginx and vscode layers.",
     "keywords": [
         "yii2",
+        "application",
         "inertia",
         "react",
-        "tailwindcss",
-        "shadcn"
+        "nginx",
+        "docker"
     ],
     "license": "BSD-3-Clause",
-    "authors": [
-        {
-            "name": "Wilmer Arambula",
-            "email": "terabytesoftw@gmail.com",
-            "homepage": "https://github.com/terabytesoftw",
-            "role": "Developer"
-        }
-    ],
     "minimum-stability": "dev",
+    "prefer-stable": true,
     "require": {
-        "php": ">=8.3",
-        "ext-filter": "*",
-        "php-forge/foxy": "^0.3",
+        "php-forge/foxy": "^0.4",
         "php-forge/vite": "^0.5",
         "yii2-extensions/inertia": "^0.6",
-        "yiisoft/yii2": "^22.0@dev",
-        "yiisoft/yii2-symfonymailer": "^22.0@dev"
-    },
-    "require-dev": {
-        "codeception/c3": "^2.9",
-        "codeception/codeception": "^5.3",
-        "codeception/lib-innerbrowser": "^4.1",
-        "codeception/module-asserts": "^3.3",
-        "codeception/module-filesystem": "^3.0",
-        "codeception/module-phpbrowser": "^4.0",
-        "codeception/module-yii2": "^2.0",
-        "codeception/verify": "^3.4",
-        "maglnet/composer-require-checker": "^4.1",
-        "php-forge/baseline": "^0.2",
-        "php-forge/coding-standard": "^0.3",
-        "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan-strict-rules": "^2.0.3",
-        "yii2-extensions/debug": "^0.2@dev",
-        "yii2-extensions/phpstan": "^0.5@dev",
-        "yii2-extensions/scaffold": "^0.2"
+        "yii2-framework/starter": "^0.1.0",
+        "yii2-framework/starter-frontend": "^0.1.0",
+        "yii2-framework/starter-runtime": "^0.1.1"
     },
     "autoload": {
         "psr-4": {
             "app\\": "src"
         }
     },
-    "autoload-dev": {
-        "psr-4": {
-            "app\\tests\\": "tests"
-        }
-    },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         },
         "scaffold": {
             "allowed-packages": [
-                "php-forge/baseline",
-                "php-forge/coding-standard"
-            ]
+                "yii2-framework/starter",
+                "yii2-framework/starter-frontend",
+                "yii2-framework/starter-runtime"
+            ],
+            "layer": {
+                "yii2-framework/starter-frontend": "inertia-react",
+                "yii2-framework/starter-runtime": [
+                    "nginx",
+                    "vscode"
+                ]
+            }
         },
         "yii\\composer\\Installer::postCreateProject": {
             "setPermission": [
@@ -77,37 +55,35 @@
         },
         "yii\\composer\\Installer::postInstall": {
             "generateCookieValidationKey": [
-                "config/web.php"
+                "config/params.php"
             ]
         }
     },
     "config": {
         "allow-plugins": {
-            "codeception/c3": true,
-            "php-forge/foxy": true,
-            "phpstan/extension-installer": true,
-            "yii2-extensions/scaffold": true,
-            "yiisoft/yii2-composer": true
+            "php-forge/scaffold": true,
+            "yiisoft/yii2-composer": true,
+            "php-forge/foxy": true
         },
+        "sort-packages": true,
         "foxy": {
-            "enable-packages": {
-                "yiisoft/yii2": false
-            }
-        },
-        "sort-packages": true
+            "manager": "npm"
+        }
     },
     "scripts": {
-        "check-dependencies": "./vendor/bin/composer-require-checker check",
-        "ecs": "./vendor/bin/ecs --fix",
         "post-create-project-cmd": [
             "yii\\composer\\Installer::postCreateProject",
             "yii\\composer\\Installer::postInstall"
         ],
         "post-install-cmd": [
-            "yii\\composer\\Installer::postInstall"
+            "yii\\composer\\Installer::postInstall",
+            "npm run build --if-present",
+            "@php docker/host-user.php"
         ],
-        "rector": "./vendor/bin/rector process",
-        "static": "./vendor/bin/phpstan --memory-limit=-1",
-        "tests": "vendor/bin/codecept run --env php-builtin --coverage-xml"
+        "post-update-cmd": [
+            "yii\\composer\\Installer::postInstall",
+            "npm run build --if-present",
+            "@php docker/host-user.php"
+        ]
     }
 }
