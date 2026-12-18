@@ -2,23 +2,22 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "vite",
-        "build": "vite build"
+        "build": "vite build",
+        "dev": "vite"
     },
     "dependencies": {
-        "@inertiajs/react": "^3.0",
+        "@composer-asset/yiisoft--yii2": "file:./vendor/php-forge/composer-asset/yiisoft/yii2",
+        "@inertiajs/react": "^3.7",
         "@radix-ui/react-label": "^2.1",
         "@radix-ui/react-slot": "^1.1",
+        "@tailwindcss/vite": "^4.2",
+        "@vitejs/plugin-react": "^6.0",
         "class-variance-authority": "^0.7",
         "clsx": "^2.1",
         "lucide-react": "^0.460",
         "react": "^19.0",
         "react-dom": "^19.0",
-        "tailwind-merge": "^2.5"
-    },
-    "devDependencies": {
-        "@tailwindcss/vite": "^4.2",
-        "@vitejs/plugin-react": "^6.0",
+        "tailwind-merge": "^2.5",
         "tailwindcss": "^4.2",
         "tw-animate-css": "^1.2",
         "vite": "^8.0"
